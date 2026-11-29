@@ -2,7 +2,6 @@ import { contactEmailHtml } from '../../../lib/contact-email';
 
 export const runtime = 'nodejs';
 
-const recipient = 'estudiojuridicocassettaiacosta@gmail.com';
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type ContactMessage = {
@@ -56,7 +55,8 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API;
-  if (!apiKey) {
+  const recipient = process.env.RESEND_TO?.trim();
+  if (!apiKey || !recipient || !emailPattern.test(recipient)) {
     return Response.json({ error: 'Correo no configurado' }, { status: 503 });
   }
 
