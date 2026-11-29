@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { flushSync } from 'react-dom';
 const Context = createContext<{
   modal: string | null;
   setModal: (id: string | null) => void;
@@ -45,7 +46,19 @@ export function ModalTrigger({
       className={className}
       onClick={(e) => {
         e.preventDefault();
-        setModal(target);
+        if (target === 'videoModal') {
+          flushSync(() => setModal(target));
+          const video = document.getElementById('customVideo') as HTMLVideoElement | null;
+          if (video) {
+            video.muted = false;
+            video.volume = 1;
+            void video.play().catch(() => {
+              // Los controles permiten iniciar el video si el navegador bloquea la reproducción.
+            });
+          }
+        } else {
+          setModal(target);
+        }
       }}
     >
       {children}

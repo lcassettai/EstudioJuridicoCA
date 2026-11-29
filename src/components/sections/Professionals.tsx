@@ -10,7 +10,7 @@ export default function Professionals() {
           <p>Conocé a quienes te acompañan.<br />Elegí un profesional para comunicarte directamente.</p>
         </div>
         <div className="professionals-grid">
-          {professionals.map(person => <ProfessionalCard key={person.href} person={person} />)}
+          {professionals.map((person, index) => <ProfessionalCard key={person.href} person={person} eager={index === 0} />)}
         </div>
       </div>
     </section>

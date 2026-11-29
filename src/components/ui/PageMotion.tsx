@@ -29,18 +29,6 @@ export default function PageMotion() {
       animations.clear();
       if (preference.matches) return;
 
-      document.querySelectorAll('.hero-copy > *').forEach((element, index) => {
-        if (element.getBoundingClientRect().bottom > 0) {
-          animate(element, [{ opacity: .25, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }], index * 65);
-        }
-      });
-      const heroPhoto = document.querySelector('.hero-photo img');
-      if (heroPhoto) {
-        const bounds = heroPhoto.getBoundingClientRect();
-        if (bounds.top < window.innerHeight && bounds.bottom > 0) {
-          animate(heroPhoto, [{ transform: 'scale(1.035)' }, { transform: 'scale(1)' }], 0, 1100);
-        }
-      }
       observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;

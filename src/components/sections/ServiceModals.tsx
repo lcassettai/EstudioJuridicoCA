@@ -224,7 +224,7 @@ Cerrar</ModalClose>
 </div>
 </div>
 <div className="modal-body">
-<video id="customVideo" controls autoPlay muted preload="none">
+<video id="customVideo" controls preload="none">
 <source src="/img/clip.mp4" type="video/mp4" />{"\n                Tu navegador no soporta reproducción de video.\n              "}</video>
 </div>
 <div className="modal-footer">

@@ -3,7 +3,7 @@ import { professionals } from '../data/professionals';
 
 type Professional = (typeof professionals)[number];
 
-export default function ProfessionalCard({ person }: { person: Professional }) {
+export default function ProfessionalCard({ person, eager = false }: { person: Professional; eager?: boolean }) {
   const name = person.name.map(part => part.trim()).join(' ');
   const telephone = person.href.replace('https://wa.me/', '+');
 
@@ -16,7 +16,8 @@ export default function ProfessionalCard({ person }: { person: Professional }) {
           sizes="(max-width: 600px) 90vw, (max-width: 950px) 44vw, 360px"
           src={person.image}
           quality={90}
-          className="professional-photo"
+          loading={eager ? 'eager' : 'lazy'}
+          className={`professional-photo${person.image.includes('matias-caballero') ? ' professional-photo--matias' : ''}`}
           alt={name}
         />
       </div>

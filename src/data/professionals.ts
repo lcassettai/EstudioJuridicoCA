@@ -27,7 +27,7 @@ export const professionals = [
     "phone": "(376) 4876017"
   },
   {
-    "image": "/img/nosotros/matias.jpg",
+    "image": "/img/nosotros/matias-caballero.jpeg",
     "name": [
       "Dr. caballero",
       " Matias"

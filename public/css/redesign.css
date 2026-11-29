@@ -140,6 +140,9 @@ section#contact{background:var(--ink);color:white}#contact .section-heading{text
   border-radius: 0 !important;
   transition: transform 450ms ease;
 }
+#socios .professional-photo--matias {
+  object-position: center 10%;
+}
 .professional-info {
   padding: 26px 28px 0;
 }
@@ -232,6 +235,8 @@ section#socios .professional-actions a:hover i { color: #fff !important; }
 #mainNav .nav-link.active:not(.nav-contact) { text-decoration: underline; text-decoration-color: var(--forest); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 #mainNav .nav-contact.active { text-decoration: underline; text-underline-offset: 5px; }
 @media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: hero-copy-enter 2200ms cubic-bezier(.25,.65,.35,1) both; }
+  .hero-photo img { animation: hero-photo-enter 3200ms cubic-bezier(.25,.65,.35,1) both; }
   .btn, .professional-actions a { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
   .btn:active { transform: scale(.97); }
   #mainNav .nav-link { position: relative; }
@@ -256,6 +261,8 @@ section#socios .professional-actions a:hover i { color: #fff !important; }
     .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px #173e4020; }
   }
 }
+@keyframes hero-copy-enter { from { opacity: .45; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-photo-enter { from { transform: scale(1.1); } to { transform: scale(1); } }
 @keyframes dialog-enter { from { opacity: 0; transform: translateY(20px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes backdrop-enter { from { opacity: 0; } to { opacity: .5; } }
 @keyframes panel-enter { from { opacity: .3; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }

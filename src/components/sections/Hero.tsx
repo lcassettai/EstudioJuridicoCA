@@ -26,6 +26,7 @@ export default function Hero() {
           alt="Un espacio para conversar: oficina de Cassettai y Acosta"
           fill
           sizes="(max-width: 800px) 100vw, 48vw"
+          loading="eager"
           fetchPriority="high"
         />
       </figure>
