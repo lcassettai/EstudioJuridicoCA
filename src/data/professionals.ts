@@ -1,6 +1,6 @@
 export const professionals = [
   {
-    "image": "/img/nosotros/miguel2.jpeg",
+    "image": "/img/nosotros/miguel3.jpeg",
     "name": [
       "Dr. Cassettai",
       "Miguel"
