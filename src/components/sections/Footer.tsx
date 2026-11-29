@@ -1,0 +1,3 @@
+export default function Footer() {
+ return <footer className="footer"><div className="container footer-layout"><div><span className="footer-name">Cassettai &amp; Acosta</span><p>Estudio jurídico en Posadas y Apóstoles.</p></div><div className="footer-links"><a href="#faq">Preguntas frecuentes</a><a href="#contact">Cómo llegar</a><a href="https://www.facebook.com/EstudioCassettai.Acosta" target="_blank" rel="noopener noreferrer" aria-label="Cassettai y Acosta en Facebook"><i className="fab fa-facebook-f" aria-hidden="true"/></a><a href="https://www.instagram.com/cassettaiacosta" target="_blank" rel="noopener noreferrer" aria-label="Cassettai y Acosta en Instagram"><i className="fab fa-instagram" aria-hidden="true"/></a></div></div></footer>;
+}
