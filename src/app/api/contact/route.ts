@@ -60,6 +60,17 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Correo no configurado' }, { status: 503 });
   }
 
+  const sender =
+    process.env.RESEND_FROM?.trim() ||
+    'Cassettai & Acosta <onboarding@resend.dev>';
+  const senderAddress = sender.match(/<([^<>]+)>$/)?.[1] ?? sender;
+  if (!emailPattern.test(senderAddress) || /[^\x20-\x7e]/.test(sender)) {
+    return Response.json(
+      { error: 'RESEND_FROM debe incluir una dirección de correo y usar caracteres ASCII' },
+      { status: 503 },
+    );
+  }
+
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -68,9 +79,7 @@ export async function POST(request: Request) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from:
-          process.env.RESEND_FROM?.trim() ||
-          'Cassettai & Acosta <onboarding@resend.dev>',
+        from: sender,
         to: [recipient],
         reply_to: contact.email,
         subject: `Nueva consulta desde la web: ${contact.name}`,
