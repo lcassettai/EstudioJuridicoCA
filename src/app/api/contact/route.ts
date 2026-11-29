@@ -1,39 +1,102 @@
-﻿import nodemailer from 'nodemailer';
+import { contactEmailHtml } from '../../../lib/contact-email';
+
 export const runtime = 'nodejs';
+
+const recipient = 'estudiojuridicocassettaiacosta@gmail.com';
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type ContactMessage = {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+};
+
+function parseContactMessage(value: unknown): ContactMessage | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return null;
+  }
+
+  const fields = value as Record<string, unknown>;
+  const limits: Record<keyof ContactMessage, number> = {
+    name: 200,
+    email: 320,
+    phone: 100,
+    message: 5000,
+  };
+
+  for (const [key, limit] of Object.entries(limits)) {
+    const field = fields[key];
+    if (typeof field !== 'string' || !field.trim() || field.length > limit) {
+      return null;
+    }
+  }
+
+  const contact = {
+    name: (fields.name as string).trim(),
+    email: (fields.email as string).trim(),
+    phone: (fields.phone as string).trim(),
+    message: (fields.message as string).trim(),
+  };
+
+  return emailPattern.test(contact.email) ? contact : null;
+}
+
 export async function POST(request: Request) {
+  let body: unknown;
   try {
-    const body = await request.json();
-    const keys = ['name', 'email', 'phone', 'message'];
-    if (
-      keys.some(
-        (k) =>
-          typeof body[k] !== 'string' ||
-          !body[k].trim() ||
-          body[k].length > 5000,
-      ) ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)
-    )
-      return Response.json({ error: 'Datos inválidos' }, { status: 400 });
-    if (!process.env.SMTP_HOST || !process.env.SMTP_FROM)
-      return Response.json({ error: 'Correo no configurado' }, { status: 503 });
-    const transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: process.env.SMTP_PORT === '465',
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD },
+    body = await request.json();
+  } catch {
+    return Response.json({ error: 'Datos inválidos' }, { status: 400 });
+  }
+
+  const contact = parseContactMessage(body);
+  if (!contact) {
+    return Response.json({ error: 'Datos inválidos' }, { status: 400 });
+  }
+
+  const apiKey = process.env.RESEND_API;
+  if (!apiKey) {
+    return Response.json({ error: 'Correo no configurado' }, { status: 503 });
+  }
+
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from:
+          process.env.RESEND_FROM?.trim() ||
+          'Cassettai & Acosta <onboarding@resend.dev>',
+        to: [recipient],
+        reply_to: contact.email,
+        subject: `Nueva consulta desde la web: ${contact.name}`,
+        text: [
+          `Nombre: ${contact.name}`,
+          `Email: ${contact.email}`,
+          `Teléfono: ${contact.phone}`,
+          `Consulta:\n${contact.message}`,
+        ].join('\n\n'),
+        html: contactEmailHtml(contact),
+      }),
+      signal: AbortSignal.timeout(10000),
     });
-    await transport.sendMail({
-      from: process.env.SMTP_FROM,
-      to: 'estudiojuridicocassettaiacosta@gmail.com',
-      replyTo: body.email,
-      subject: 'Consulta desde AbogadosCA',
-      text: keys.map((k) => `${k}: ${body[k]}`).join('\n\n'),
-    });
+
+    if (!response.ok) {
+      return Response.json(
+        { error: 'No se pudo enviar el mensaje' },
+        { status: 502 },
+      );
+    }
+
     return Response.json({ ok: true });
   } catch {
     return Response.json(
       { error: 'No se pudo enviar el mensaje' },
-      { status: 500 },
+      { status: 502 },
     );
   }
 }

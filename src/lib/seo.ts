@@ -4,7 +4,7 @@
 export const siteUrl = process.env.SITE_URL
   ? new URL(process.env.SITE_URL).origin
   : undefined;
-export const siteName = 'Cassettai & Acosta Abogados';
+export const siteName = 'Cassettai & Acosta Asociados';
 export const description =
   'Estudio jurídico en Posadas y Apóstoles, Misiones. Asesoramiento en derecho laboral, familia, penal, civil, jubilaciones y mediaciones. Consultanos.';
 

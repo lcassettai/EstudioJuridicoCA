@@ -1,5 +1,18 @@
 import {Modal,ModalClose} from '../ui/Interactions';
 
+function PracticeList({ items }: { items: string[] }) {
+  return (
+    <ul className="practice-detail-list">
+      {items.map(item => (
+        <li key={item}>
+          <i className="fas fa-balance-scale" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function ServiceModals(){
 return <>
 <Modal id="mediaciones" className="portfolio-modal modal fade" welcome={false}>
@@ -31,8 +44,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Derecho Laboral"}</h2>
-<p >{"\n                    Despidos. "}<br  />{"\n                    Actualización de haberes. "}<br  />{"\n                    Accidentes laborales. "}<br  />{"\n                    Accidente in itinere. "}<br  />
-</p>
+<PracticeList items={['Despidos', 'Actualización de haberes', 'Accidentes laborales', 'Accidente in itinere']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>
@@ -52,8 +64,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Derecho de familia"}</h2>
-<p >{"\n                    Alimentos. "}<br  />{"\n                    Filiaciones. "}<br  />{"\n                    Divorcios. "}<br  />{"\n                    Adopciones. "}<br  />{"\n                    Tenencias. "}<br  />
-</p>
+<PracticeList items={['Alimentos', 'Filiaciones', 'Divorcios', 'Adopciones', 'Tenencias']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>
@@ -73,8 +84,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Jubilaciones y Pensiones"}</h2>
-<p >{"\n                    Jubilación con y sin aporte. "}<br  />{"\n                    Pensión por fallecimiento. "}<br  />{"\n                    Retiro por invalidez. "}<br  />
-</p>
+<PracticeList items={['Jubilación con y sin aporte', 'Pensión por fallecimiento', 'Retiro por invalidez']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>
@@ -94,8 +104,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Asesoramiento de Empresas"}</h2>
-<p >{"\n                    Recupero de cartera. "}<br  />{"\n                    Asistencia en audiencia de defensa del consumidor de todo tipo. "}<br  />{"\n                    Asesoramiento de cualquier índole jurídica. "}<br  />
-</p>
+<PracticeList items={['Recupero de cartera', 'Asistencia en audiencia de defensa del consumidor de todo tipo', 'Asesoramiento de cualquier índole jurídica']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>
@@ -115,8 +124,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Derecho Civil"}</h2>
-<p >{"\n                    Usucapión. "}<br  />{"\n                    Sucesiones. "}<br  />{"\n                    Redacción de contratos. "}<br  />{"\n                    Demandas de daños y perjuicios. "}<br  />{"\n                    Juicios ejecutivos. "}<br  />
-</p>
+<PracticeList items={['Usucapión', 'Sucesiones', 'Redacción de contratos', 'Demandas de daños y perjuicios', 'Juicios ejecutivos']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>
@@ -136,8 +144,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Derecho Penal"}</h2>
-<p >{"\n                    Excarcelacion. "}<br  />{"\n                    Actuación hasta la clausura de la instrucción. "}<br  />{"\n                    Actuacion hasta la sentencia. "}<br  />
-</p>
+<PracticeList items={['Excarcelación', 'Actuación hasta la clausura de la instrucción', 'Actuación hasta la sentencia']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>
@@ -157,8 +164,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Delitos Informáticos"}</h2>
-<p >{"\n                    Difusión de imágenes y contenido intimo sin consentimiento. "}<br  />{"\n                    Calumnias e injurias."}<br  />{"\n                    Ransomware."}<br  />{"\n                    Estafas informáticas."}<br  />{"\n                    Acceso ilegitimo a sistemas informáticos."}<br  />{"\n                    Violación de comunicaciones electrónicas."}<br  />{"\n                    Extorsión y hostigamiento."}<br  />{"\n                    Difamación."}<br  />
-</p>
+<PracticeList items={['Difusión de imágenes y contenido íntimo sin consentimiento', 'Calumnias e injurias', 'Ransomware', 'Estafas informáticas', 'Acceso ilegítimo a sistemas informáticos', 'Violación de comunicaciones electrónicas', 'Extorsión y hostigamiento', 'Difamación']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>
@@ -178,8 +184,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Accidentes de Tránsito"}</h2>
-<p >{"\n                    Reclamos extrajudiciales. "}<br  />{"\n                    Demandas por daños y perjucios. "}<br  />
-</p>
+<PracticeList items={['Reclamos extrajudiciales', 'Demandas por daños y perjuicios']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>
@@ -199,8 +204,7 @@ Cerrar</ModalClose>
 <div className="col-lg-8 mx-auto">
 <div className="modal-body">
 <h2 className="text-uppercase">{"Multas y Foto Multas"}</h2>
-<p >{"\n                      Actas de tránsito. "}{" \n                      Actas de comercio. "}{" \n                      Foto multas. "}{" \n                      Actas de nocturnidad. "}{" \n                      Clausuras. "}
-</p>
+<PracticeList items={['Actas de tránsito', 'Actas de comercio', 'Foto multas', 'Actas de nocturnidad', 'Clausuras']} />
 <ModalClose className="btn btn-primary">
 Cerrar</ModalClose>
 </div>

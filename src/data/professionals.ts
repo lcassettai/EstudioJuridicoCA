@@ -36,7 +36,7 @@ export const professionals = [
     "phone": "(376) 4664950"
   },
   {
-    "image": "/img/nosotros/franco.jpg",
+    "image": "/img/nosotros/franco.jpeg",
     "name": [
       "Dr. cabrera",
       " franco"

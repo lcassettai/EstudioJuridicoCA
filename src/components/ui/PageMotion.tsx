@@ -12,9 +12,9 @@ export default function PageMotion() {
     let observer: IntersectionObserver | undefined;
     let frame = 0;
 
-    function animate(element: Element, keyframes: Keyframe[], delay = 0) {
+    function animate(element: Element, keyframes: Keyframe[], delay = 0, duration = 700) {
       const animation = element.animate(keyframes, {
-        duration: 700,
+        duration,
         delay,
         easing: 'cubic-bezier(.22,1,.36,1)',
         // No backwards fill: links and text never wait in an invisible state.
@@ -34,6 +34,13 @@ export default function PageMotion() {
           animate(element, [{ opacity: .25, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }], index * 65);
         }
       });
+      const heroPhoto = document.querySelector('.hero-photo img');
+      if (heroPhoto) {
+        const bounds = heroPhoto.getBoundingClientRect();
+        if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+          animate(heroPhoto, [{ transform: 'scale(1.035)' }, { transform: 'scale(1)' }], 0, 1100);
+        }
+      }
       observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;

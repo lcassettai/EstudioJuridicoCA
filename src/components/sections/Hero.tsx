@@ -17,7 +17,7 @@ export default function Hero() {
           </ModalTrigger>
         </div>
         <div className="hero-signature">
-          Cassettai &amp; Acosta <span>Un equipo. Tu respaldo.</span>
+          Cassettai &amp; Acosta Asociados <span>Un equipo. Tu respaldo.</span>
         </div>
       </div>
       <figure className="hero-photo">
