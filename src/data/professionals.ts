@@ -18,7 +18,7 @@ export const professionals = [
     "phone": "(376) 4575753"
   },
   {
-    "image": "/img/nosotros/cristian.jpg",
+    "image": "/img/nosotros/cristian2.jpeg",
     "name": [
       "DR. LEITES",
       " CRISTIAN"
@@ -27,7 +27,7 @@ export const professionals = [
     "phone": "(376) 4876017"
   },
   {
-    "image": "/img/nosotros/matias-caballero.jpeg",
+    "image": "/img/nosotros/matias2.jpeg",
     "name": [
       "Dr. caballero",
       " Matias"
@@ -45,7 +45,7 @@ export const professionals = [
     "phone": "(376) 4261869"
   },
   {
-    "image": "/img/nosotros/leandro.jpg",
+    "image": "/img/nosotros/leandro2.jpeg",
     "name": [
       "Dr. FERNANDEZ",
       " LEANDRO"

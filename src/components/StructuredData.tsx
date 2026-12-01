@@ -8,7 +8,7 @@ export default function StructuredData() {
     description,
     url: siteUrl,
     image: siteUrl ? `${siteUrl}/img/logos/logoPpalPc.png` : undefined,
-    email: 'estudiojuridicocassettaiacosta@gmail.com',
+    email: 'cassettaiacostaasociados@gmail.com',
     areaServed: { '@type': 'AdministrativeArea', name: 'Misiones, Argentina' },
     sameAs: [
       'https://www.facebook.com/EstudioCassettai.Acosta',

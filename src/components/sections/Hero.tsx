@@ -22,7 +22,7 @@ export default function Hero() {
       </div>
       <figure className="hero-photo">
         <Image
-          src="/img/about/oficina3.jpeg"
+          src="/img/about/oficina6.jpeg"
           alt="Un espacio para conversar: oficina de Cassettai y Acosta"
           fill
           sizes="(max-width: 800px) 100vw, 48vw"

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import ContactForm from '../ContactForm';
+import CopyEmail from '../ui/CopyEmail';
 
 export default function Contact() {
   return (
@@ -49,9 +50,7 @@ export default function Contact() {
             </h4>
             <p>
               Lunes a viernes<br />
-              <a className="contact-email" href="mailto:estudiojuridicocassettaiacosta@gmail.com">
-                estudiojuridicocassettaiacosta@gmail.com
-              </a>
+              <CopyEmail email="cassettaiacostaasociados@gmail.com" />
             </p>
           </div>
           <div className="col-md-5">

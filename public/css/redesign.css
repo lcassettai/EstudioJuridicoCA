@@ -73,6 +73,14 @@ section#contact{background:var(--ink);color:white}#contact .section-heading{text
 @media(max-width:480px){.services-grid{grid-template-columns:1fr}.hero-photo{min-height:290px}.hero-copy h1{font-size:2.8rem}.brand-name small{font-size:11px}.brand{gap:10px}.brand-monogram{padding-right:16px}#mainNav{padding-left:5%;padding-right:5%}.container{padding-left:22px;padding-right:22px}#socios h4{font-size:17px}section#socios a{font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .contact-heading{max-width:700px;margin-bottom:40px}.contact-heading p{color:#cad9d3}.contact-email{overflow-wrap:anywhere;font-size:14px}.urgent-contact{border-left:2px solid var(--sage);padding:0 0 0 24px}.urgent-contact p{margin-bottom:6px}.urgent-contact a{font-size:14px;text-decoration:underline;text-underline-offset:4px}.footer-layout{display:flex;justify-content:space-between;align-items:center;gap:25px;text-align:left}.footer-name{font-family:'Droid Serif',serif;font-size:22px}.footer-layout p{font-size:12px;margin:5px 0 0}.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:25px;font-size:13px}.footer-links a{padding:8px 0}@media(max-width:800px){.footer-layout{align-items:flex-start;flex-direction:column}.urgent-contact{margin:15px 0}}
+.copy-email { display: inline-flex; align-items: center; flex-wrap: wrap; column-gap: 10px; max-width: 100%; }
+#contact button.contact-email { display: inline-block; max-width: 100%; padding: 4px 0; border: 0; background: transparent; color: #fff; font-family: inherit; font-size: clamp(18px, 2vw, 22px); line-height: 1.5; text-align: left; cursor: pointer; text-decoration: none; box-shadow: none; -webkit-tap-highlight-color: transparent; }
+#contact button.contact-email:focus:not(:focus-visible) { outline: none !important; }
+#contact button.contact-email:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+#contact button.contact-email:active { transform: scale(.98); }
+.copy-email-tooltip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 10px; border-radius: 6px; background: #fff; color: #173c32; box-shadow: 0 4px 16px #0002; font-size: 13px; line-height: 1.4; pointer-events: none; opacity: 0; }
+.copy-email-check { color: #16803c; font-size: 16px; font-weight: 700; }
+.copy-email-tooltip[data-visible="true"] { opacity: 1; }
 #contact .contact-heading {
   position: relative;
   isolation: isolate;
