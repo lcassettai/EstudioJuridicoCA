@@ -2,6 +2,8 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 
+const contactUrl = process.env.NEXT_PUBLIC_CONTACT_URL?.trim();
+
 const fields = [
   { id: 'name', type: 'text', label: 'Nombre', maxLength: 200 },
   { id: 'email', type: 'email', label: 'Email', maxLength: 320 },
@@ -23,13 +25,15 @@ export default function ContactForm() {
     const form = event.currentTarget;
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(contactUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
 
-      if (!response.ok) throw new Error('No se pudo enviar');
+      if (!response.ok || (await response.json())?.ok !== true) {
+        throw new Error('No se pudo enviar');
+      }
 
       setStatus('Tu mensaje se envió correctamente.');
       form.reset();
@@ -39,6 +43,10 @@ export default function ContactForm() {
       pending.current = false;
       setBusy(false);
     }
+  }
+
+  if (!contactUrl) {
+    return <p>Para enviar una consulta, escribinos al correo que figura arriba.</p>;
   }
 
   return (

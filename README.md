@@ -1,18 +1,22 @@
 # AbogadosCA
 
-Next.js 16.4.6 con App Router y TypeScript. Instalar con `npm ci`, desarrollar con `npm run dev`, compilar con `npm run build` y ejecutar con `npm start`.
+Next.js 16.4.6 con App Router y TypeScript. Instalar con `npm ci`, desarrollar con `npm run dev` y compilar con `npm run build`. En Railway Website seleccionar **Static site**, usar `out` como directorio de salida y dejar vacío el comando de inicio.
 
 ## Estructura
 
-- `src/app`: páginas, layout y endpoint de contacto.
+- `src/app`: página, layout, robots y sitemap.
 - `src/components/sections`: navegación, portada, presentación, profesionales, servicios, radio, preguntas, contacto, pie y modales.
 - `src/components/ui`: interacciones reutilizables de modales y acordeones.
 - `src/components`: formulario, mapas y analítica.
 - `public`: imágenes, estilos y fuentes utilizados por la web.
 
-El contenido se renderiza directamente con componentes TSX; no se interpreta HTML almacenado en JSON. Las secciones estáticas se renderizan en servidor y las interacciones se ejecutan en componentes cliente. La URL histórica `/espacio_legal.html` es una ruta de Next.js.
+Las secciones se renderizan durante la compilación. Las interacciones se ejecutan en el navegador.
 
-Copiar `.env.example` a `.env.local` y completar SMTP para habilitar el envío real. Nunca subir credenciales. Las dependencias directas usan versiones exactas.
+## Formulario de contacto
+
+En las variables de la web, configurar `NEXT_PUBLIC_CONTACT_URL` con la URL HTTPS completa de la función de Railway, incluida la ruta `/api/contact`. Volver a compilar al cambiarla. Para desarrollo local, usar `.env.local`. Si falta la URL, la página dirige al visitante al correo del estudio.
+
+En la función, configurar `RESEND_API`, `RESEND_TO`, `RESEND_FROM` y `ALLOWED_ORIGINS`. Usar el remitente autorizado en Resend. En `ALLOWED_ORIGINS` indicar los orígenes exactos de la web de producción y de prueba, separados por comas e incluidos el protocolo y el puerto si corresponde. Para probar con `npm run dev`, agregar `http://localhost:3000`. Activar **Serverless** en el servicio de la función y desplegar.
 
 ## SEO y publicaci?n
 
