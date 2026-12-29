@@ -13,7 +13,7 @@ import Footer from '../components/sections/Footer';
 import ServiceModals from '../components/sections/ServiceModals';
 import PageMotion from '../components/ui/PageMotion';
 export const metadata = pageMetadata(
-  'Cassettai & Acosta Asociados',
+  'Abogados en Posadas y Apóstoles, Misiones | Cassettai & Acosta',
   description,
   '/',
 );
