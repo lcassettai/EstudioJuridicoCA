@@ -2,6 +2,16 @@ import Image from 'next/image';
 import ContactForm from '../ContactForm';
 import CopyEmail from '../ui/CopyEmail';
 
+function getContactUrl() {
+  const value = process.env.NEXT_PUBLIC_CONTACT_URL?.trim();
+  if (!value) return undefined;
+
+  const isRailwayHost = /^[a-z0-9-]+\.up\.railway\.app(?:\/|$)/i.test(value);
+  const url = new URL(isRailwayHost ? `https://${value}` : value);
+  if (url.pathname === '/') url.pathname = '/api/contact';
+  return url.href;
+}
+
 export default function Contact() {
   return (
     <section className="page-section" id="contact">
@@ -62,7 +72,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <ContactForm />
+        <ContactForm contactUrl={getContactUrl()} />
       </div>
     </section>
   );

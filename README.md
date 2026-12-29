@@ -14,7 +14,7 @@ Las secciones se renderizan durante la compilación. Las interacciones se ejecut
 
 ## Formulario de contacto
 
-En las variables de la web, configurar `NEXT_PUBLIC_CONTACT_URL` con la URL HTTPS completa de la función de Railway, incluida la ruta `/api/contact`. Volver a compilar al cambiarla. Para desarrollo local, usar `.env.local`. Si falta la URL, la página dirige al visitante al correo del estudio.
+En las variables de la web, configurar `NEXT_PUBLIC_CONTACT_URL` con la URL HTTPS completa de la función de Railway, incluida la ruta `/api/contact`, o con el dominio generado por Railway. La compilación completa el dominio con HTTPS y la ruta del formulario. Volver a compilar al cambiar la variable. Para desarrollo local, usar `.env.local`. Si falta la URL, la página dirige al visitante al correo del estudio.
 
 En la función, configurar `RESEND_API`, `RESEND_TO`, `RESEND_FROM` y `ALLOWED_ORIGINS`. Usar el remitente autorizado en Resend. En `ALLOWED_ORIGINS` indicar los orígenes exactos de la web de producción y de prueba, separados por comas e incluidos el protocolo y el puerto si corresponde. Para probar con `npm run dev`, agregar `http://localhost:3000`. Activar **Serverless** en el servicio de la función y desplegar.
 

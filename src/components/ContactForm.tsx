@@ -2,15 +2,13 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 
-const contactUrl = process.env.NEXT_PUBLIC_CONTACT_URL?.trim();
-
 const fields = [
   { id: 'name', type: 'text', label: 'Nombre', maxLength: 200 },
   { id: 'email', type: 'email', label: 'Email', maxLength: 320 },
   { id: 'phone', type: 'tel', label: 'Teléfono', maxLength: 100 },
 ] as const;
 
-export default function ContactForm() {
+export default function ContactForm({ contactUrl }: { contactUrl?: string }) {
   const pending = useRef(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
