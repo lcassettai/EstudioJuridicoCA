@@ -15,7 +15,7 @@ for(const relative of urls){
 }
 css=css.replace('animation-duration: 8s;','animation-duration: 0.3s;');
 await writeFile(cssPath,css);
-const files=['img/logos/logoPpalPc.png','img/logos/logoMenuPc.png','img/about/oficina3.jpeg','img/about/oficina5.jpg','img/espacio_legal.png'];
+const files=['img/logos/logoPpalPc.png','img/logos/logoMenuPc.png','img/about/oficina3.jpeg','img/about/oficina5.jpg'];
 const dimensions={};for(const file of files){const m=await sharp('public/'+file).metadata();dimensions['/'+file]={width:m.width,height:m.height};}
 await writeFile('scripts/image-dimensions.json',JSON.stringify(dimensions));
 console.log(JSON.stringify({backgroundBytesBefore:before,backgroundBytesAfter:after}));

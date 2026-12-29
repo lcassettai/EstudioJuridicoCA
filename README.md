@@ -5,7 +5,7 @@ Next.js 16.4.6 con App Router y TypeScript. Instalar con `npm ci`, desarrollar c
 ## Estructura
 
 - `src/app`: página, layout, robots y sitemap.
-- `src/components/sections`: navegación, portada, presentación, profesionales, servicios, radio, preguntas, contacto, pie y modales.
+- `src/components/sections`: navegación, portada, presentación, profesionales, servicios, preguntas, contacto, pie y modales.
 - `src/components/ui`: interacciones reutilizables de modales y acordeones.
 - `src/components`: formulario, mapas y analítica.
 - `public`: imágenes, estilos y fuentes utilizados por la web.
